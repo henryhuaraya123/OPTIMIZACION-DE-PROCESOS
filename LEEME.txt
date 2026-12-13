@@ -1,0 +1,15 @@
+Código y resultados del informe final: asignación de carga docente entre las sedes del Colegio Claudio Galeno.
+
+Requisitos: Python 3.13, pandas, numpy, scipy, matplotlib, pyomo, pymoo 0.6.2, pulp 3.3.2,
+y el solucionador CBC (por ejemplo: pip install idaes-pse && idaes get-extensions --to ./bin).
+
+datos.py        datos de prueba (secciones, plan de estudios, plantilla docente)
+modelo.py       modelo entero mixto en Pyomo (versión corregida: aulas semanales y simetría por docente)
+instancias.py   las cuatro instancias (base, expansión de Ilave, contratación, lluvias)
+meta.py         decodificador, heurística codiciosa, recocido simulado y algoritmo genético
+run_exp.py      exacto + 30 semillas de recocido (temperatura 0,05) y genético  -> res_mono.json
+run_sa2.py      recocido con la temperatura ajustada 0,01 (la que se reporta)   -> res_sa001.json
+run_bi.py       frente de Pareto exacto (épsilon-restricción) y 30 ejecuciones de NSGA-II -> res_bi.json
+conv.py         curvas de convergencia (10 semillas)                          -> res_conv.json
+figuras.py      figuras del informe
+Semillas: 0 a 29.
